@@ -37,11 +37,11 @@ llm_anki_search = "llm_anki_search"
 [project.optional-dependencies]
 test = ["pytest", "pytest-asyncio"]
 
-[tool.setuptools]
-py-modules = ["llm_anki_search"]
+[tool.setuptools.packages.find]
+where = ["."]
 
 [tool.setuptools.package-data]
-"*" = ["templates/*.yaml"]
+llm_anki_search = ["templates/*.yaml"]
 
 [dependency-groups]
 dev = [
