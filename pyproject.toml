@@ -1,0 +1,53 @@
+[project]
+name = "llm-anki-search"
+version = "0.1.0"
+description = "LLM tools for searching AnkiHub notes"
+readme = "README.md"
+authors = [{name = "Andrew Sanchez"}]
+license = "Apache-2.0"
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Education",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+requires-python = ">=3.10"
+dependencies = [
+    "llm>=0.26",
+    "mixedbread",
+    "pyyaml",
+]
+
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project.urls]
+Homepage = "https://github.com/andrewsanchez/ankihub-llm-tools"
+Changelog = "https://github.com/andrewsanchez/ankihub-llm-tools/releases"
+Issues = "https://github.com/andrewsanchez/ankihub-llm-tools/issues"
+CI = "https://github.com/andrewsanchez/ankihub-llm-tools/actions"
+
+[project.entry-points.llm]
+llm_anki_search = "llm_anki_search"
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-asyncio"]
+
+[tool.setuptools]
+py-modules = ["llm_anki_search"]
+
+[tool.setuptools.package-data]
+"*" = ["templates/*.yaml"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-asyncio>=1.3.0",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
